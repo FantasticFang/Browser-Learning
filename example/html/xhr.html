@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  xhr同步测试
+</head>
+
+<body>
+<script>
+const xhr = new XMLHttpRequest()
+xhr.open('get', '/api/open/v1/common/get-mini-program-ids', false)
+// xhr.setRequestHeader("Origin", "xcx-lingdong.biz.weibo.com"); // 失效，浏览器不允许直接修改origin相关
+
+try {
+  // 3. 发送请求（同步模式下会阻塞代码执行，直到响应返回）
+  xhr.send();
+
+  // 4. 检查 HTTP 状态码
+  if (xhr.status === 200) {
+    // 请求成功，处理响应数据
+    console.log("响应数据:", xhr.responseText);
+  } else {
+    // 处理其他状态码（如 404、500 等）
+    console.error("请求失败，状态码:", xhr.status);
+  }
+} catch (error) {
+  // 处理网络错误（如同步请求被浏览器阻止）
+  console.error("请求出错:", error.message);
+}
+
+console.log('main progress')
+</script>
+</body>
+</html>

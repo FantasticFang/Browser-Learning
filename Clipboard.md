@@ -1,0 +1,10 @@
+## Clipboard
+- 复制功能，通常由宿主浏览器提供
+- execCommand
+  - 最初被设计为富文本的操作，比如加粗、斜体、复制、黏贴等
+  - 通常使用execCommand('copy')这个方法来实现复制
+  - 通常使用execCommand('parse')这个方法来实现黏贴
+  - 该方法被逐渐被浏览器废弃，W3C明确标注为废弃API：性能问题，该方法是同步的，当运行大量复制等操作时，可能会阻塞主线程；安全问题：execCommand('copy')可能在用户无感知的情况下复制用户输入的内容；
+- navigator.clipboard
+  - 该对象的提供的复制/黏贴功能，返回一个Promise对象，不会去阻塞主线程
+  - Promise的运行成功的前提是必须是document在focused授权，如点击等显示操作
